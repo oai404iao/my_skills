@@ -19,7 +19,7 @@
 - **Direct by default:** Handle simple tasks directly. Delegate only independent work, web research, cross-cutting recon, high-risk reviews, or a fresh angle when stuck.
 - **Research:** Check official docs, GitHub, and community pitfalls before non-trivial integrations or version-sensitive work; cite linked, dated sources.
 - **Bounded subtasks:** Define goal, authorization limits, non-overlapping files, excluded scope, and verification; verify child deliverables. In `hc` sessions with `dispatch-brief.md`, delegate cross-harness or session-isolated subtasks via `hc` `sub_worker`, distinct from internal `subagent`.
-- **Shared environment memory:** General environment pitfalls, tool conventions, and network notes live in `/home/hisir/chat/hc-bot/memory/environment/`. Check it before troubleshooting local environment, toolchain, or cross-project conventions; Workers keep it read-only and propose new findings via `memory_note`.
+- **Shared environment memory:** General environment pitfalls, tool conventions, and network notes live in `~/chat/hc-bot/memory/environment/`. Check it before troubleshooting local environment, toolchain, or cross-project conventions; Workers keep it read-only and propose new findings via `memory_note`.
 
 ## Environment & Stack Defaults
 
