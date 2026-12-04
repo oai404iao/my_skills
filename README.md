@@ -13,7 +13,6 @@
 | [frontend-design](frontend-design/SKILL.md) | 完整迁入 ikadesign3 的强制 design.md 流程：提取、创建、实现与审查 |
 | [development-workflow](development-workflow/SKILL.md) | 开发流程指南：Git 分支与提交、实施与自检、测试验证分级、版本与发布；worktree 仅按需隔离 |
 | [deployment-standards](deployment-standards/SKILL.md) | Linux/systemd/Compose deployment standards: system and user/XDG layouts, identities, lifecycle/linger, backup, recovery, and acceptance |
-| [global-memory](global-memory/SKILL.md) | 检索跨工具共享全局长期记忆（`~/.agents/memory/`）：通用环境坑、工具/集合约定与非公司公共事实，对 Worker 默认只读 |
 | [llm-prompt-design](llm-prompt-design/SKILL.md) | 按任务设计、比较与评估 LLM 提示词；区分生图/非生图，以及工具和结构化响应契约 |
 | [paseo-pi-team](paseo-pi-team/SKILL.md) | 仅显式调用的 Paseo + Pi 双层开发团队：独立监督、原生 worktree 隔离、持续集成、验证与授权回收 |
 
@@ -30,7 +29,6 @@ npx skills add oai404iao/my_skills --skill clean-defensive-wording
 npx skills add oai404iao/my_skills --skill frontend-design
 npx skills add oai404iao/my_skills --skill development-workflow
 npx skills add oai404iao/my_skills --skill deployment-standards
-npx skills add oai404iao/my_skills --skill global-memory
 npx skills add oai404iao/my_skills --skill llm-prompt-design
 npx skills add oai404iao/my_skills --skill paseo-pi-team
 ```
@@ -106,12 +104,6 @@ my_skills/
 │       ├── backup-management.md
 │       ├── release-and-recovery.md
 │       └── sources.md
-├── global-memory/
-│   ├── SKILL.md
-│   ├── scripts/
-│   │   └── search.sh
-│   └── references/
-│       └── memory-layout.md
 ├── llm-prompt-design/
 │   ├── SKILL.md
 │   └── references/
@@ -151,8 +143,6 @@ my_skills/
 `development-workflow`（原 `git-branch-development-workflow`）由本机原有 skill 调整而来：默认改为分支开发而非 worktree、默认只推送集成分支、合并后同步清理本地与远端开发分支，并新增按社区实践（SemVer、Conventional Commits、Keep a Changelog、release-please/semantic-release/changesets）整理的版本发布指引。原有 worktree 参考文档保留为按需读取的隔离方案。本地来源未附带许可证声明。
 
 `deployment-standards` is independently written from the user-provided `ai_server_info` deployment archive and primary references from FHS, Borg, restic, CISA, XDG, and systemd. It separates reusable Linux/systemd/Compose deployment guidance from machine-specific migration decisions, rehearsal isolation, and historical status. References cover system runtime layout, [user services and XDG](deployment-standards/references/user-services-xdg.md), [backup placement and management](deployment-standards/references/backup-management.md), release/recovery, and [sources and scope](deployment-standards/references/sources.md). It does not bundle private configuration, business data, or operational scripts.
-
-`global-memory` 参考 `hc-bot` 的 `router-memory` 检索模式独立编写，提供跨工具共享记忆目录 `~/.agents/memory/` 的检索脚本与结构说明（见 [memory-layout.md](global-memory/references/memory-layout.md)），不包含本机私有记忆条目。
 
 `llm-prompt-design` 依据 OpenAI、Anthropic、Google 示例及 DAIR.AI 资料独立编写；采用主题、来源及许可说明见 [来源说明](llm-prompt-design/references/sources.md)。图像提示词七槽位公式为本仓库自拟结构，非第三方标准。
 

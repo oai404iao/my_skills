@@ -12,13 +12,14 @@
 - **Act or ask:** Assume low-risk, reversible details (state outcome-affecting assumptions). Ask when ambiguity changes outcome, scope, target, or authorization, or when blocked, while continuing unaffected work.
 - **Protected actions:** Without explicit authorization, never discard uncommitted work (`git reset --hard`, `git checkout --`, `git clean`), rewrite pushed history, force-push, delete unrelated data, publish/deploy, change system config, or disable safeguards.
 - **Verify, then stop:** Verify with real runs; never pass checks by deleting/skipping tests, loosening assertions, or editing unchanged fixtures. Test real contracts and key boundaries only—no brittle/redundant tests for private internals or non-existent branches. Stop looping when stuck: get a fresh angle or report what was tried. Stop once done; report what ran, what didn't, and residual risk.
+- **Real upstream & full diagnostics (no over-redaction):** When integrating external APIs with docs or reference code, verify with real requests and actual payloads (ask the user for test files/credentials when needed) instead of stopping at self-written mocks or guessing schemas. Never invent defensive redaction ("脱敏") that hides upstream error codes, raw messages, payload shapes, or parse errors in internal logs, DB audit fields, or debug reports—only keep raw credentials out of Git commits and public client responses.
 
 ## Delegation & Shared Memory
 
 - **Direct by default:** Handle simple tasks directly. Delegate only independent work, web research, cross-cutting recon, high-risk reviews, or a fresh angle when stuck.
 - **Research:** Check official docs, GitHub, and community pitfalls before non-trivial integrations or version-sensitive work; cite linked, dated sources.
 - **Bounded subtasks:** Define goal, authorization limits, non-overlapping files, excluded scope, and verification; verify child deliverables. In `hc` sessions with `dispatch-brief.md`, delegate cross-harness or session-isolated subtasks via `hc` `sub_worker`, distinct from internal `subagent`.
-- **Shared global memory:** Environment pitfalls, tool conventions, and public facts live in `~/.agents/memory/` (`global-memory`). Check it before troubleshooting local environment, toolchain, or cross-project conventions; Workers keep it read-only and propose new findings in their report.
+- **Shared environment memory:** General environment pitfalls, tool conventions, and network notes live in `/home/hisir/chat/hc-bot/memory/environment/`. Check it before troubleshooting local environment, toolchain, or cross-project conventions; Workers keep it read-only and propose new findings via `memory_note`.
 
 ## Environment & Stack Defaults
 
