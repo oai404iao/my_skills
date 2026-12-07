@@ -11,7 +11,6 @@
 | [bruno](bruno/SKILL.md) | GUI for humans, files for AI to edit, CLI for execution: Bruno request/environment/test formats, CLI usage, and official sources |
 | [clean-defensive-wording](clean-defensive-wording/SKILL.md) | 清理技术文档、代码与测试中的防御性冗余、过度设计与虚假安全感，保留真实技术约束、信任边界与明确验收范围 |
 | [frontend-design](frontend-design/SKILL.md) | 完整迁入 ikadesign3 的强制 design.md 流程：提取、创建、实现与审查 |
-| [development-workflow](development-workflow/SKILL.md) | 开发流程指南：Git 分支与提交、实施与自检、测试验证分级、版本与发布；worktree 仅按需隔离 |
 | [deployment-standards](deployment-standards/SKILL.md) | Linux/systemd/Compose deployment standards: system and user/XDG layouts, identities, lifecycle/linger, backup, recovery, and acceptance |
 | [llm-prompt-design](llm-prompt-design/SKILL.md) | 按任务设计、比较与评估 LLM 提示词；区分生图/非生图，以及工具和结构化响应契约 |
 | [paseo-pi-team](paseo-pi-team/SKILL.md) | 仅显式调用的 Paseo + Pi 双层开发团队：独立监督、原生 worktree 隔离、持续集成、验证与授权回收 |
@@ -27,7 +26,6 @@ npx skills add oai404iao/my_skills --skill agents-md
 npx skills add oai404iao/my_skills --skill bruno
 npx skills add oai404iao/my_skills --skill clean-defensive-wording
 npx skills add oai404iao/my_skills --skill frontend-design
-npx skills add oai404iao/my_skills --skill development-workflow
 npx skills add oai404iao/my_skills --skill deployment-standards
 npx skills add oai404iao/my_skills --skill llm-prompt-design
 npx skills add oai404iao/my_skills --skill paseo-pi-team
@@ -94,14 +92,6 @@ my_skills/
 │   ├── SKILL.md
 │   └── scripts/
 │       └── scan.sh
-├── development-workflow/        # 开发流程指南：git / 开发 / 测试 / 版本发布
-│   ├── SKILL.md
-│   └── references/
-│       ├── git-workflow.md
-│       ├── development.md
-│       ├── testing.md
-│       ├── versioning.md
-│       └── worktrees.md
 ├── deployment-standards/
 │   ├── SKILL.md
 │   └── references/
@@ -145,8 +135,6 @@ my_skills/
 `clean-defensive-wording` 收录自本机 `~/.agents/skills/clean-defensive-wording/SKILL.md`，涵盖文档、生产代码（防御性逻辑与过度设计）与测试代码三类场景的核心原则、扫描模式及改写对照。本地来源未附带许可证声明。
 
 `frontend-design` 当前完整迁入 `Ikaleio/skills` 的 `ikadesign3`（固定提交 `5276d6e`），保留其强制 design.md 前置、测量记录、规则标签、实现绑定和单次复查流程；适配技能名称与来源引用，并按用户要求加入少用口径、脚注和底部说明的文案约束。上游检查规则的已知冲突原样保留并另行记录。此前 Anthropic 版本的来源也保留在 [来源说明](frontend-design/references/sources.md)；来源仅用于追溯，不含再分发许可或统一授权。
-
-`development-workflow`（原 `git-branch-development-workflow`）由本机原有 skill 调整而来：默认改为分支开发而非 worktree、默认只推送集成分支、合并后同步清理本地与远端开发分支，并新增按社区实践（SemVer、Conventional Commits、Keep a Changelog、release-please/semantic-release/changesets）整理的版本发布指引。原有 worktree 参考文档保留为按需读取的隔离方案。本地来源未附带许可证声明。
 
 `deployment-standards` is independently written from the user-provided `ai_server_info` deployment archive and primary references from FHS, Borg, restic, CISA, XDG, and systemd. It separates reusable Linux/systemd/Compose deployment guidance from machine-specific migration decisions, rehearsal isolation, and historical status. References cover system runtime layout, [user services and XDG](deployment-standards/references/user-services-xdg.md), [backup placement and management](deployment-standards/references/backup-management.md), release/recovery, and [sources and scope](deployment-standards/references/sources.md). It does not bundle private configuration, business data, or operational scripts.
 
