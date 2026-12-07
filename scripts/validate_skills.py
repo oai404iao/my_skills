@@ -11,6 +11,8 @@ FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 FENCE_RE = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 README_SKILL_RE = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)/SKILL\.md\)")
+LOCAL_HOME_RE = re.compile(r"(/home/[a-zA-Z0-9._-]+|/Users/[a-zA-Z0-9._-]+)")
+EM_DASH = "\u2014"
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
@@ -74,6 +76,18 @@ def validate_repo(root: Path) -> list[str]:
             resolved = (md_file.parent / rel_target).resolve()
             if not resolved.exists():
                 errors.append(f"{md_file.relative_to(root)}: broken link '{rel_target}'")
+
+    for skill_dir in skill_dirs:
+        skill_files = [skill_dir / "SKILL.md"]
+        refs_dir = skill_dir / "references"
+        if refs_dir.is_dir():
+            skill_files.extend(sorted(refs_dir.rglob("*.md")))
+        for skill_file in skill_files:
+            stripped = FENCE_RE.sub("", skill_file.read_text(encoding="utf-8"))
+            if LOCAL_HOME_RE.search(stripped):
+                errors.append(f"{skill_file.relative_to(root)}: hardcoded local home path")
+            if skill_file.name == "SKILL.md" and EM_DASH in stripped:
+                errors.append(f"{skill_file.relative_to(root)}: contains em dash '{EM_DASH}'")
 
     readme = root / "README.md"
     if readme.is_file():

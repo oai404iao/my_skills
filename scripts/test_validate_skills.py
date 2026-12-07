@@ -42,6 +42,18 @@ class ValidateSkillsTests(unittest.TestCase):
             self.assertIn("demo/SKILL.md: broken link 'references/missing.md'", errors)
             self.assertIn("README.md: missing skill entry for 'demo/SKILL.md'", errors)
 
+    def test_reports_local_home_path_and_em_dash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write(root / "README.md", "| [demo](demo/SKILL.md) | Demo |\n")
+            self._write(
+                root / "demo/SKILL.md",
+                "---\nname: demo\ndescription: Demo.\n---\nSee /home/alice/file — note.\n",
+            )
+            errors = validate_repo(root)
+            self.assertIn("demo/SKILL.md: hardcoded local home path", errors)
+            self.assertIn("demo/SKILL.md: contains em dash '\u2014'", errors)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,10 +6,10 @@
 
 | Skill | 用途 |
 | --- | --- |
-| [api-design](api-design/SKILL.md) | HTTP API 命名、批量写入、初始化、检索、上传、分页及兼容迁移；按需读取 SM2+SM4 加密实现契约及风险 |
-| [bruno](bruno/SKILL.md) | GUI for humans, files for AI to edit, CLI for execution: Bruno request/environment/test formats, CLI usage, and official sources |
-| [frontend-design](frontend-design/SKILL.md) | 精简版 design.md 流程：提取、创建、实现与实机验收 |
-| [deployment-standards](deployment-standards/SKILL.md) | Linux/systemd/Compose deployment standards: system and user/XDG layouts, identities, lifecycle/linger, backup, recovery, and acceptance |
+| [api-design](api-design/SKILL.md) | HTTP API 命名、批量写入、初始化、检索、上传、分页及兼容迁移；按需读取 SM2+SM4 加密契约 |
+| [bruno](bruno/SKILL.md) | 通过文件与 CLI 维护并执行 Bruno API 集合、环境、断言与测试 |
+| [frontend-design](frontend-design/SKILL.md) | 精简版 `design.md` 流程：提取、创建、实现与实机渲染验收 |
+| [deployment-standards](deployment-standards/SKILL.md) | Linux systemd 与 Docker Compose 部署规范：目录布局、运行时身份、备份恢复与验收 |
 
 ## 安装
 
@@ -74,21 +74,9 @@ my_skills/
 
 ## 纳入来源
 
-`bruno` is independently authored from Bruno's official source code and documentation, following "GUI for humans, files for AI to edit, CLI for execution." The main skill defines task and authorization boundaries; references cover Bru / OpenCollection YAML formats, CLI commands, and project links on demand. See [Sources](bruno/references/sources.md) for pinned commits, documentation conflicts, and licensing boundaries.
-
-`frontend-design` 当前精简版源自 `Ikaleio/skills` 的 `ikadesign3`（固定提交 `5276d6e`），按 poteto 规范重构为以 `design.md` 边界、原型/代码实证与实机渲染验收为核心的流程；此前版本来源及未确认的再分发许可说明见 [来源说明](frontend-design/references/sources.md)。
-
-`deployment-standards` is independently written from the user-provided `ai_server_info` deployment archive and primary references from FHS, Borg, restic, CISA, XDG, and systemd. It separates reusable Linux/systemd/Compose deployment guidance from machine-specific migration decisions, rehearsal isolation, and historical status. References cover system runtime layout, [user services and XDG](deployment-standards/references/user-services-xdg.md), [backup placement and management](deployment-standards/references/backup-management.md), release/recovery, and [sources and scope](deployment-standards/references/sources.md). It does not bundle private configuration, business data, or operational scripts.
-
-## 维护规范
-
-- **入口清楚**：`SKILL.md` 包含 YAML frontmatter，至少声明与目录一致的 `name` 和明确的 `description`。说明何时触发、何时不适用。
-- **按需读取**：入口保留任务边界和必要流程；长示例与领域细节放入引用文件，由入口说明读取时机。
-- **独立可用**：引用路径相对 skill 目录解析。不依赖本机绝对路径、未提供的代理名称或未经检查的宿主能力。
-- **规则有范围**：区分 API/数据约束、项目政策与默认建议。skill 不应把默认偏好强制写入目标项目，也不应扩大用户授权。
-- **单一维护来源**：先修改本仓库并验证，再更新安装副本。发现安装副本有独立修改时，先比较，不直接覆盖。
-- **保留来源**：引入第三方内容时记录来源，保留适用的许可证和署名，不将第三方授权扩展到整个仓库。
-- **同步目录**：新增、删除或重命名 skill 时，同时更新 README、内部链接及受影响的安装记录。
+- `bruno`：基于 Bruno 官方源码与文档独立编写，详见 [来源说明](bruno/references/sources.md)。
+- `frontend-design`：源自 `Ikaleio/skills` 的 `ikadesign3`（固定提交 `5276d6e`），按 poteto 规范重构为 `design.md` 边界、代码原型与实机渲染验收流程；再分发许可待确认，详见 [来源说明](frontend-design/references/sources.md)。
+- `deployment-standards`：基于 `ai_server_info` 部署归档与 FHS、Borg、restic、CISA、XDG、systemd 一手参考资料独立编写，详见 [来源说明](deployment-standards/references/sources.md)。
 
 ## 验证
 
