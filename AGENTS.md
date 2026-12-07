@@ -11,7 +11,7 @@
 
 ## 按任务读取
 
-- 修改本仓库指令时，读取仓库内的 [agents-md/SKILL.md](agents-md/SKILL.md)，仅按任务需要读取其引用材料，不以已安装副本替代维护源。
+- 修改本仓库指令时，仅按任务需要读取相关文件，不以已安装副本替代维护源。
 - 修改某个 skill 时，读取其 `SKILL.md` 和受影响的引用文件；入口说明触发边界、必要流程和引用材料的读取时机，不要求每次任务读完整仓库。
 - 处理第三方内容或准备分发时，检查对应的来源说明与许可证。`frontend-design` 当前迁入版本的再分发许可尚未确认，发布或分发前须明确授权，详见 [来源说明](frontend-design/references/sources.md)。
 
@@ -37,6 +37,6 @@ uv run --no-project python scripts/test_validate_skills.py
 git diff --check
 ```
 
-结构校验已覆盖 frontmatter、目录名、README 索引与相对链接有效性。行为规则改动按需要用 [复核场景](agents-md/references/review-scenarios.md) 做代表性静态复核。新增可执行脚本时提供必要测试并记录命令；不为纯措辞变更新建镜像文本测试。
+结构校验已覆盖 frontmatter、目录名、README 索引与相对链接有效性。新增可执行脚本时提供必要测试并记录命令；不为纯措辞变更新建镜像文本测试。
 
 完成时报告修改文件、实际执行的检查和剩余阻碍，不扩展为无关构建或模型评测。

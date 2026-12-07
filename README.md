@@ -7,13 +7,9 @@
 | Skill | 用途 |
 | --- | --- |
 | [api-design](api-design/SKILL.md) | HTTP API 命名、批量写入、初始化、检索、上传、分页及兼容迁移；按需读取 SM2+SM4 加密实现契约及风险 |
-| [agents-md](agents-md/SKILL.md) | 按项目证据创建、更新、审查或重设计仓库指令；按需处理 Codex / Claude Code 兼容性、指令分层与行为复核 |
 | [bruno](bruno/SKILL.md) | GUI for humans, files for AI to edit, CLI for execution: Bruno request/environment/test formats, CLI usage, and official sources |
-| [clean-defensive-wording](clean-defensive-wording/SKILL.md) | 清理技术文档、代码与测试中的防御性冗余、过度设计与虚假安全感，保留真实技术约束、信任边界与明确验收范围 |
-| [frontend-design](frontend-design/SKILL.md) | 完整迁入 ikadesign3 的强制 design.md 流程：提取、创建、实现与审查 |
+| [frontend-design](frontend-design/SKILL.md) | 精简版 design.md 流程：提取、创建、实现与实机验收 |
 | [deployment-standards](deployment-standards/SKILL.md) | Linux/systemd/Compose deployment standards: system and user/XDG layouts, identities, lifecycle/linger, backup, recovery, and acceptance |
-| [llm-prompt-design](llm-prompt-design/SKILL.md) | 按任务设计、比较与评估 LLM 提示词；区分生图/非生图，以及工具和结构化响应契约 |
-| [paseo-pi-team](paseo-pi-team/SKILL.md) | 仅显式调用的 Paseo + Pi 双层开发团队：独立监督、原生 worktree 隔离、持续集成、验证与授权回收 |
 
 ## 安装
 
@@ -22,13 +18,9 @@
 ```bash
 npx skills add oai404iao/my_skills --list
 npx skills add oai404iao/my_skills --skill api-design
-npx skills add oai404iao/my_skills --skill agents-md
 npx skills add oai404iao/my_skills --skill bruno
-npx skills add oai404iao/my_skills --skill clean-defensive-wording
 npx skills add oai404iao/my_skills --skill frontend-design
 npx skills add oai404iao/my_skills --skill deployment-standards
-npx skills add oai404iao/my_skills --skill llm-prompt-design
-npx skills add oai404iao/my_skills --skill paseo-pi-team
 ```
 
 交互式安装会选择目标 Agent 和安装范围。远程安装不包含本地尚未发布的修改。
@@ -36,18 +28,6 @@ npx skills add oai404iao/my_skills --skill paseo-pi-team
 当前工作树的 `frontend-design` 直接迁入了 Ikaleio 的原文，其适用的再分发许可尚未确认。发布或分发该版本前须明确授权；不要把安装命令或公开源码当成许可声明。详见 [来源说明](frontend-design/references/sources.md)。
 
 本地验证后，可以将对应 skill 目录同步到实际安装目录。同步前检查目标是否有本地修改；同步该 skill 的入口和必要引用文件，不复制整个仓库，也不覆盖其他 skills。
-
-### 仅显式调用：paseo-pi-team
-
-该 skill 声明 `disable-model-invocation: true`：Pi 可注册它，但不会将它加入模型的自动选择列表。安装后使用显式命令，不因任务较大就自动启动团队：
-
-```text
-/skill:paseo-pi-team 项目路径：{{路径}}；任务目标：{{目标}}；验收结果：{{结果}}；明确不做：{{排除项}}；其他约束：{{约束}}
-```
-
-`{{...}}` 替换为本次任务信息。在仓库根目录运行 `pi --skill ./paseo-pi-team`，可仅向该次 Pi 会话提供本地未发布版本，不修改全局配置；随后仍需显式调用。实际执行需当前会话可用的 Paseo 原生能力，普通独立 Pi 会话不一定具备。
-
-该字段的行为以 [Pi 官方 Skills 文档](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) 为依据；未验证其他宿主是否支持同样的自动加载限制。详见 [来源与验证边界](paseo-pi-team/references/sources.md)。
 
 ## 仓库结构
 
@@ -66,14 +46,6 @@ my_skills/
 │       ├── application-encryption.md
 │       ├── http-contracts.md
 │       └── sm2-sm4.md
-├── agents-md/
-│   ├── SKILL.md
-│   └── references/
-│       ├── host-compatibility.md
-│       ├── instruction-design.md
-│       ├── repository-patterns.md
-│       ├── review-scenarios.md
-│       └── sources.md
 ├── frontend-design/
 │   ├── SKILL.md
 │   └── references/
@@ -88,39 +60,13 @@ my_skills/
 │       ├── file-format.md
 │       ├── cli.md
 │       └── sources.md
-├── clean-defensive-wording/
-│   ├── SKILL.md
-│   └── scripts/
-│       └── scan.sh
-├── deployment-standards/
-│   ├── SKILL.md
-│   └── references/
-│       ├── runtime-layout.md
-│       ├── user-services-xdg.md
-│       ├── backup-management.md
-│       ├── release-and-recovery.md
-│       └── sources.md
-├── llm-prompt-design/
-│   ├── SKILL.md
-│   └── references/
-│       ├── foundations.md
-│       ├── strategy-selection.md
-│       ├── tasks/
-│       │   ├── non-gen-image.md
-│       │   └── gen-image.md
-│       ├── interfaces/
-│       │   ├── tool-schema.md
-│       │   └── structured-output.md
-│       ├── engineering/
-│       │   ├── anti-patterns.md
-│       │   ├── evaluation.md
-│       │   └── provider-compatibility.md
-│       └── sources.md
-└── paseo-pi-team/
-    ├── SKILL.md                 # Pi 仅显式调用
+└── deployment-standards/
+    ├── SKILL.md
     └── references/
-        ├── supervision.md
-        ├── workspaces.md
+        ├── runtime-layout.md
+        ├── user-services-xdg.md
+        ├── backup-management.md
+        ├── release-and-recovery.md
         └── sources.md
 ```
 
@@ -128,19 +74,11 @@ my_skills/
 
 ## 纳入来源
 
-`agents-md` 依据 AGENTS.md 官方格式、OpenAI Codex / Anthropic Claude Code 文档、GPT-6 Astra / Claude Opus 5.5 提示指南及五个 GitHub 仓库快照独立重设计。入口保留必要流程，宿主差异、模型适配、组织样例与验收场景按需读取；不复制上游指令正文，也不把其他项目的政策强加给目标仓库。具体来源、固定提交与未实测边界见 [来源说明](agents-md/references/sources.md)。
-
 `bruno` is independently authored from Bruno's official source code and documentation, following "GUI for humans, files for AI to edit, CLI for execution." The main skill defines task and authorization boundaries; references cover Bru / OpenCollection YAML formats, CLI commands, and project links on demand. See [Sources](bruno/references/sources.md) for pinned commits, documentation conflicts, and licensing boundaries.
 
-`clean-defensive-wording` 收录自本机 `~/.agents/skills/clean-defensive-wording/SKILL.md`，涵盖文档、生产代码（防御性逻辑与过度设计）与测试代码三类场景的核心原则、扫描模式及改写对照。本地来源未附带许可证声明。
-
-`frontend-design` 当前完整迁入 `Ikaleio/skills` 的 `ikadesign3`（固定提交 `5276d6e`），保留其强制 design.md 前置、测量记录、规则标签、实现绑定和单次复查流程；适配技能名称与来源引用，并按用户要求加入少用口径、脚注和底部说明的文案约束。上游检查规则的已知冲突原样保留并另行记录。此前 Anthropic 版本的来源也保留在 [来源说明](frontend-design/references/sources.md)；来源仅用于追溯，不含再分发许可或统一授权。
+`frontend-design` 当前精简版源自 `Ikaleio/skills` 的 `ikadesign3`（固定提交 `5276d6e`），按 poteto 规范重构为以 `design.md` 边界、原型/代码实证与实机渲染验收为核心的流程；此前版本来源及未确认的再分发许可说明见 [来源说明](frontend-design/references/sources.md)。
 
 `deployment-standards` is independently written from the user-provided `ai_server_info` deployment archive and primary references from FHS, Borg, restic, CISA, XDG, and systemd. It separates reusable Linux/systemd/Compose deployment guidance from machine-specific migration decisions, rehearsal isolation, and historical status. References cover system runtime layout, [user services and XDG](deployment-standards/references/user-services-xdg.md), [backup placement and management](deployment-standards/references/backup-management.md), release/recovery, and [sources and scope](deployment-standards/references/sources.md). It does not bundle private configuration, business data, or operational scripts.
-
-`llm-prompt-design` 依据 OpenAI、Anthropic、Google 示例及 DAIR.AI 资料独立编写；采用主题、来源及许可说明见 [来源说明](llm-prompt-design/references/sources.md)。图像提示词七槽位公式为本仓库自拟结构，非第三方标准。
-
-`paseo-pi-team` 由用户提供的双层 Agent 团队 prompt 整理而来，参考 Agent Skills 官方规范、编写教程及 Pi 的显式调用机制；保留原生 workspace、监督 heartbeat、授权和交付边界。未附带自动化脚本，不会因安装而自动启动团队；来源和未实测范围见 [来源说明](paseo-pi-team/references/sources.md)。
 
 ## 维护规范
 
