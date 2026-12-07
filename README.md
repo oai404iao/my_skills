@@ -58,12 +58,15 @@ my_skills/
 ├── README.md                  # 技能目录、安装和维护说明
 ├── AGENTS.md                  # 本仓库维护约定
 ├── prompts/
-│   ├── coding-principles.md   # 可选公共指令，不是可安装的 skill
 │   └── global-agents.md       # pi 与 agy 共用全局指令维护源
+├── scripts/
+│   ├── validate_skills.py     # frontmatter、链接与 README 索引校验
+│   └── test_validate_skills.py
 ├── api-design/
 │   ├── SKILL.md
 │   └── references/
 │       ├── application-encryption.md
+│       ├── http-contracts.md
 │       └── sm2-sm4.md
 ├── agents-md/
 │   ├── SKILL.md
@@ -76,8 +79,9 @@ my_skills/
 ├── frontend-design/
 │   ├── SKILL.md
 │   └── references/
-│       ├── design-contract.md
 │       ├── build-workflow.md
+│       ├── design-contract.md
+│       ├── measurement-record.md
 │       ├── review-loop.md
 │       └── sources.md
 ├── bruno/
@@ -87,7 +91,9 @@ my_skills/
 │       ├── cli.md
 │       └── sources.md
 ├── clean-defensive-wording/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── scripts/
+│       └── scan.sh
 ├── development-workflow/        # 开发流程指南：git / 开发 / 测试 / 版本发布
 │   ├── SKILL.md
 │   └── references/
@@ -160,29 +166,17 @@ my_skills/
 
 ## 验证
 
-文档和提示修改先检查差异：
+在仓库根目录执行校验脚本、脚本测试和 diff 检查：
 
 ```bash
+uv run --no-project python scripts/validate_skills.py
+uv run --no-project python scripts/test_validate_skills.py
 git diff --check
-git diff --stat
-git diff
 ```
 
-再确认 frontmatter、引用路径、命令示例和 README 目录一致。行为规则变更使用少量代表性场景复核，例如：
+结构校验覆盖 frontmatter、目录名、README 索引与相对链接。行为规则变更使用代表性场景复核。存在可执行脚本时，保留覆盖真实行为的必要测试。
 
-- 只请求审查时，不写入文件。
-- 只更新一条命令时，不改写整份 AGENTS 或添加通用政策。
-- 项目没有某项约定时，不将 skill 的默认偏好声明为项目规则。
-
-存在可执行脚本时，保留覆盖真实行为的必要测试，并在该 skill 中说明运行方法。纯文档修改不要求全量构建；删除功能时清理对应测试、依赖和说明。
-
-## 可选公共指令
-
-[coding-principles.md](prompts/coding-principles.md) 提炼了最小改动、合理自主性和适度验证等编码原则。
-
-它不是 skill，也不会因安装本仓库或读取本仓库的 `AGENTS.md` 自动全局生效。需要时，仅将其中的“指令正文”接入实际宿主的用户级指令；接入前检查已有规则是否重复。确认接入后，再考虑停用原 `karpathy-guidelines` skill。
-
-### 跨工具全局指令（pi 与 agy 共用）
+## 跨工具全局指令（pi 与 agy 共用）
 
 [global-agents.md](prompts/global-agents.md) 是 `pi` 与 `agy` 共用全局指令的唯一维护来源，
 包含执行规范、工具链默认偏好、测试/文档纪律、去防御性约束与临时目录约定。

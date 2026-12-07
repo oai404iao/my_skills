@@ -7,7 +7,6 @@
 - `README.md`：技能清单、安装方式和维护规范；增删或重命名 skill 时同步更新，不在本文件重复维护技能清单。
 - `<skill-name>/SKILL.md`：技能入口、触发条件和必要流程。
 - `<skill-name>/references/`、`scripts/`、`assets/`：按需添加的技能专属材料。
-- `prompts/coding-principles.md`：可选公共编码原则，不会因安装 skills 或读取本文件而自动全局生效。
 - `prompts/global-agents.md`：`pi` 与 `agy` 共用全局指令的唯一维护来源；发布到 `main` 后，由 dotfiles 仓库同步部署到 `~/.config/pi/agent/AGENTS.md` 与 `~/.gemini/GEMINI.md`，不参与技能安装。
 
 ## 按任务读取
@@ -30,21 +29,14 @@
 
 ## 验证
 
-当前保留的技能是 Markdown 指令，没有应用构建流程或可执行脚本测试套件。在仓库根目录执行：
+在仓库根目录执行结构校验、脚本测试和 diff 检查：
 
 ```bash
+uv run --no-project python scripts/validate_skills.py
+uv run --no-project python scripts/test_validate_skills.py
 git diff --check
-git diff --stat
-git diff
 ```
 
-再按本次改动范围检查：
+结构校验已覆盖 frontmatter、目录名、README 索引与相对链接有效性。行为规则改动按需要用 [复核场景](agents-md/references/review-scenarios.md) 做代表性静态复核。新增可执行脚本时提供必要测试并记录命令；不为纯措辞变更新建镜像文本测试。
 
-- frontmatter 与技能目录、README 一致。
-- 相对链接指向真实文件；模板占位符不冒充真实路径。核对命令示例的来源、工作目录、前提和副作用，不因文档提到安装、发布或服务命令就执行它们。
-- 提示规则没有未经证实的项目政策、宿主工具假设或额外授权。
-- 用相关代表性请求静态复核规则，如只读审查不写文件、局部更新不扩成整篇重写、项目约定缺失时不补造政策。需要更多场景时读取 [复核场景](agents-md/references/review-scenarios.md)。
-
-新增可执行脚本时，为其真实行为提供必要测试并记录命令；不为纯措辞变更新建镜像文本测试。
-
-完成时报告修改文件、实际执行的检查和剩余阻碍。静态复核未覆盖宿主加载与模型实际行为；必要检查通过且无未解决问题后结束，不扩展为无关构建或模型评测。
+完成时报告修改文件、实际执行的检查和剩余阻碍，不扩展为无关构建或模型评测。
