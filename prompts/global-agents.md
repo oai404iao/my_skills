@@ -28,3 +28,11 @@ Follow explicit project constraints and canonical scripts first; surface conflic
 - **Python & Node:** `uv` (`uv run python`, `uv run --with <pkg> python …`, `--no-project`); `pnpm`/`pnpm dlx`/`pnpm exec` over `npm`/`npx`.
 - **Frontend:** Default new apps to `shadcn/ui + Vite + React + TypeScript`; single pages, scripts, and demos use whatever fits.
 - **Scratch files:** Never use `/tmp`, `/var/tmp`, or bare `mktemp` for agent scratch work (excluding project tests/app storage). Reuse a private dir via `mktemp -d "$HOME/.local/state/agents/tmp/task-name.XXXXXXXX"` (scope `TMPDIR` when supported, no credentials, out of Git/chezmoi, leave in place).
+
+## pstack Adapter (`agy` / `pi`)
+
+When running `pstack` skills under `~/.agents/skills/` (including `poteto-mode`), map Cursor references to the active harness:
+- **Subagents & Tools**: `Task` → `invoke_subagent` (`agy`: `Workspace: "branch"` for `environment: "cloud"`, `TypeName: "research"` for `readonly: true`, `TypeName: "self"` for writes) or `subagent` (`pi`, `@oai404iao/pi-subagent`; create a `git worktree` for parallel writes). `AskQuestion` → `ask_question` (`agy`) or `rpiv-ask-user-question` (`pi`). Todolist → `update_steps` (`agy`) or reply phases (`pi`). Nested skill `/name` → read `~/.agents/skills/<name>/SKILL.md`.
+- **Models**: Ignore `~/.cursor/rules/pstack-models.mdc` and Cursor model slugs. In `agy`, map coding/judgment to `inherit` or `pro`, mechanical workers to `flash`/`inherit`, research to `flash`/`flash_lite`. In `pi`, use `settings.json` (`defaultModel`/`enabledModels`) or `~/.config/pi/agent/agents/` frontmatter.
+- **Role Prompts**: `poteto-agent` and `comment-sicko` live in `~/.config/pi/agent/agents/` (`pi` invokes directly; `agy` passes their prompt via `define_subagent` or `invoke_subagent`).
+- **Replacements & Skips**: `/tmp/...` → `~/.local/state/agents/tmp/`; `/deslop` → `clean-defensive-wording` + `no-comments` (+ `unslop`); `control-ui` → `agent-browser`. Skip `automations/benny`, `make-bot-ui`, `setup-pstack`, `automate-me`, `recall`, `ketchup-video`, `swarm` (use `agy` built-in `swarm` or `hc` `sub_worker`), Cursor `/loop`, and Bugbot triggers (triage PR comments via `gh`).
