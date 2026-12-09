@@ -10,6 +10,7 @@
 | [bruno](bruno/SKILL.md) | 通过文件与 CLI 维护并执行 Bruno API 集合、环境、断言与测试 |
 | [frontend-design](frontend-design/SKILL.md) | 精简版 `design.md` 流程：提取、创建、实现与实机渲染验收 |
 | [deployment-standards](deployment-standards/SKILL.md) | Linux systemd 与 Docker Compose 部署规范：目录布局、运行时身份、备份恢复与验收 |
+| [clarify-requirements](clarify-requirements/SKILL.md) | 需求澄清、领域术语对齐、决策树追问与结构化任务拆解 |
 
 ## 安装
 
@@ -21,6 +22,7 @@ npx skills add oai404iao/my_skills --skill api-design
 npx skills add oai404iao/my_skills --skill bruno
 npx skills add oai404iao/my_skills --skill frontend-design
 npx skills add oai404iao/my_skills --skill deployment-standards
+npx skills add oai404iao/my_skills --skill clarify-requirements
 ```
 
 交互式安装会选择目标 Agent 和安装范围。远程安装不包含本地尚未发布的修改。
